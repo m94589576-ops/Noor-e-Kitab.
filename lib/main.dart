@@ -64,7 +64,7 @@ class _LibraryHomeState extends State<LibraryHome> {
     },
     {
       'title': 'Fortress of the Muslim',
-      'author': 'Sa'id Al-Qahtani',
+      'author': "Sa'id Al-Qahtani",
       'category': 'Dua',
       'icon': '📗',
     },
