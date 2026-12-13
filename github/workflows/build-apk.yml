@@ -1,11 +1,11 @@
 
 name: NOOR E KITAB Android APK
 
-on:
-  workflow_dispatch:
+'on':
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout Source
         uses: actions/checkout@v4
 
       - name: Setup Flutter
@@ -24,13 +24,13 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Generate Android Project
+      - name: Create Android Platform
         run: flutter create . --platforms=android --org com.noorekitab --project-name noor_e_kitab
 
-      - name: Install Dependencies
+      - name: Get Dependencies
         run: flutter pub get
 
-      - name: Build Release APK
+      - name: Build APK
         run: flutter build apk --release
 
       - name: Upload APK
@@ -39,4 +39,3 @@ jobs:
           name: NOOR-E-KITAB-APK
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
-          
